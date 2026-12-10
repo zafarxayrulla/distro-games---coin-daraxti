@@ -1,0 +1,651 @@
+/* O'yin ichidagi animatsiyalar. Umumiy o'yin animatsiyalari — src/styles.css da. */
+
+/* "Urib yut": narsa teshikdan ko'tarilib chiqadi */
+@keyframes whack-pop {
+  from {
+    transform: translateY(60%) scale(0.72);
+    opacity: 0.2;
+  }
+  70% {
+    transform: translateY(-3%) scale(1.03);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+.whack-pop {
+  transform-origin: 50% 100%;
+  animation: whack-pop 0.18s ease-out both;
+}
+
+/* Urilgan narsa ezilib, teshikka qaytib tushadi */
+@keyframes whack-hit {
+  from {
+    transform: translateY(0) scale(1, 1);
+    opacity: 1;
+  }
+  35% {
+    transform: translateY(6%) scale(1.12, 0.78);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(70%) scale(0.9, 0.6);
+    opacity: 0;
+  }
+}
+.whack-hit {
+  transform-origin: 50% 100%;
+  animation: whack-hit 0.26s ease-in both;
+}
+
+/* Bolg'a: bosilgan joyga uriladi */
+@keyframes whack-strike {
+  from {
+    transform: rotate(38deg);
+  }
+  45% {
+    transform: rotate(-24deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+.whack-hammer {
+  transition: opacity 0.18s ease-out;
+  will-change: transform, opacity;
+}
+.whack-hammer > svg {
+  transform-origin: 74% 88%;
+}
+.whack-hammer.is-striking > svg {
+  animation: whack-strike 0.2s ease-out both;
+}
+
+/* "+10" / "−20" / "+3 s" yozuvi yuqoriga ko'tarilib yo'qoladi */
+@keyframes play-float {
+  from {
+    transform: translate(-50%, 0) scale(0.8);
+    opacity: 0;
+  }
+  18% {
+    transform: translate(-50%, -6px) scale(1.12);
+    opacity: 1;
+  }
+  70% {
+    transform: translate(-50%, -26px) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translate(-50%, -36px) scale(1);
+    opacity: 0;
+  }
+}
+.play-float {
+  animation: play-float 0.7s ease-out both;
+  text-shadow:
+    1.5px 0 0 #fff,
+    -1.5px 0 0 #fff,
+    0 1.5px 0 #fff,
+    0 -1.5px 0 #fff,
+    1px 1px 0 #fff,
+    -1px 1px 0 #fff,
+    1px -1px 0 #fff,
+    -1px -1px 0 #fff,
+    0 2px 3px rgba(0, 0, 0, 0.4);
+}
+
+/* Bombaga tegilganda sahna qisqa silkinadi */
+@keyframes play-shake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-4px, 2px);
+  }
+  50% {
+    transform: translate(4px, -2px);
+  }
+  75% {
+    transform: translate(-3px, -1px);
+  }
+}
+.play-shake {
+  animation: play-shake 0.24s linear both;
+}
+
+/* "Chaqqon ilon": strelka tugmalari */
+.snake-key {
+  box-shadow:
+    0 2px 0 #d6dce4,
+    0 6px 14px rgba(15, 23, 42, 0.07);
+  transition:
+    background-color 0.12s,
+    transform 0.06s;
+}
+.snake-key:active {
+  transform: translateY(2px);
+}
+.snake-key.is-active {
+  background: #def3e5;
+  color: #0a5e2b;
+  box-shadow:
+    0 2px 0 #b9e2c8,
+    0 6px 14px rgba(15, 23, 42, 0.05);
+}
+
+/* ---------------- "Coin daraxti" ---------------- */
+
+/* Shoxlar har kesishda bir bo'g'in pastga siljiydi */
+.tree-branch {
+  transition: transform 0.09s ease-out;
+  will-change: transform;
+}
+
+/*
+ * O'tinchi — PM bergan to'rtta kadr ustma-ust turadi, bir vaqtda bittasi ko'rinadi:
+ *   tayyor (bolta ko'tarilgan) → har kesishda "kesdi" kadri qisqa ko'rinadi (0,12 s) → yana tayyor;
+ *   coinli shox kesilganda "kesdi" dan keyin "coin oldi" kadri (boltasi yaltiraydi, sal sakraydi);
+ *   raund tugaganda — "urildi" kadri (boshi aylangan), orqaga chayqaladi.
+ * Rasmda o'tinchi chapga qaragan, shuning uchun "daraxt tomonga" — manfiy X (chap tomonda ramka ko'zguda).
+ * Ikki bir xil animatsiyalar to'plami (a / b): har kesishda nomi almashadi — tez-tez bosilganda ham boshidan o'ynaydi.
+ * Kadrlar oldindan chizib qo'yiladi (will-change) — birinchi marta ko'rsatilganda bir kadr kechikmaydi.
+ */
+.tree-jack {
+  --jack-chop: 0.2s;
+  --jack-boost: 0.62s;
+  /* oyoqlari — shu nuqta atrofida egiladi */
+  transform-origin: 64% 99%;
+}
+.tree-jack img {
+  will-change: opacity, transform;
+}
+.jack-f-chop,
+.jack-f-boost,
+.jack-f-hit {
+  opacity: 0;
+}
+@keyframes jack-strike-a {
+  from,
+  58% {
+    opacity: 1;
+  }
+  58.01%,
+  to {
+    opacity: 0;
+  }
+}
+@keyframes jack-ready-a {
+  from,
+  58% {
+    opacity: 0;
+  }
+  58.01%,
+  to {
+    opacity: 1;
+  }
+}
+@keyframes jack-lunge-a {
+  from {
+    transform: translateX(-3.5%) rotate(-3deg);
+  }
+  58% {
+    transform: translateX(-1.5%) rotate(-1.5deg);
+  }
+  58.01% {
+    transform: rotate(2deg);
+  }
+  to {
+    transform: none;
+  }
+}
+.jack-chop-a {
+  animation: jack-lunge-a var(--jack-chop) ease-out both;
+}
+.jack-chop-a .jack-f-chop {
+  animation: jack-strike-a var(--jack-chop) linear both;
+}
+.jack-chop-a .jack-f-idle {
+  animation: jack-ready-a var(--jack-chop) linear both;
+}
+@keyframes jack-b-strike-a {
+  from,
+  20% {
+    opacity: 1;
+  }
+  20.01%,
+  to {
+    opacity: 0;
+  }
+}
+@keyframes jack-b-glow-a {
+  from,
+  20% {
+    opacity: 0;
+  }
+  20.01%,
+  80% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes jack-b-ready-a {
+  from,
+  80% {
+    opacity: 0;
+  }
+  80.01%,
+  to {
+    opacity: 1;
+  }
+}
+@keyframes jack-b-hop-a {
+  from {
+    transform: translateX(-3.5%) rotate(-3deg);
+  }
+  20% {
+    transform: translateX(-1.5%) rotate(-1.5deg);
+  }
+  20.01% {
+    transform: none;
+  }
+  40% {
+    transform: translateY(-4%);
+  }
+  60%,
+  to {
+    transform: none;
+  }
+}
+.jack-boost-a {
+  animation: jack-b-hop-a var(--jack-boost) ease-out both;
+}
+.jack-boost-a .jack-f-chop {
+  animation: jack-b-strike-a var(--jack-boost) linear both;
+}
+.jack-boost-a .jack-f-boost {
+  animation: jack-b-glow-a var(--jack-boost) linear both;
+}
+.jack-boost-a .jack-f-idle {
+  animation: jack-b-ready-a var(--jack-boost) linear both;
+}
+@keyframes jack-strike-b {
+  from,
+  58% {
+    opacity: 1;
+  }
+  58.01%,
+  to {
+    opacity: 0;
+  }
+}
+@keyframes jack-ready-b {
+  from,
+  58% {
+    opacity: 0;
+  }
+  58.01%,
+  to {
+    opacity: 1;
+  }
+}
+@keyframes jack-lunge-b {
+  from {
+    transform: translateX(-3.5%) rotate(-3deg);
+  }
+  58% {
+    transform: translateX(-1.5%) rotate(-1.5deg);
+  }
+  58.01% {
+    transform: rotate(2deg);
+  }
+  to {
+    transform: none;
+  }
+}
+.jack-chop-b {
+  animation: jack-lunge-b var(--jack-chop) ease-out both;
+}
+.jack-chop-b .jack-f-chop {
+  animation: jack-strike-b var(--jack-chop) linear both;
+}
+.jack-chop-b .jack-f-idle {
+  animation: jack-ready-b var(--jack-chop) linear both;
+}
+@keyframes jack-b-strike-b {
+  from,
+  20% {
+    opacity: 1;
+  }
+  20.01%,
+  to {
+    opacity: 0;
+  }
+}
+@keyframes jack-b-glow-b {
+  from,
+  20% {
+    opacity: 0;
+  }
+  20.01%,
+  80% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes jack-b-ready-b {
+  from,
+  80% {
+    opacity: 0;
+  }
+  80.01%,
+  to {
+    opacity: 1;
+  }
+}
+@keyframes jack-b-hop-b {
+  from {
+    transform: translateX(-3.5%) rotate(-3deg);
+  }
+  20% {
+    transform: translateX(-1.5%) rotate(-1.5deg);
+  }
+  20.01% {
+    transform: none;
+  }
+  40% {
+    transform: translateY(-4%);
+  }
+  60%,
+  to {
+    transform: none;
+  }
+}
+.jack-boost-b {
+  animation: jack-b-hop-b var(--jack-boost) ease-out both;
+}
+.jack-boost-b .jack-f-chop {
+  animation: jack-b-strike-b var(--jack-boost) linear both;
+}
+.jack-boost-b .jack-f-boost {
+  animation: jack-b-glow-b var(--jack-boost) linear both;
+}
+.jack-boost-b .jack-f-idle {
+  animation: jack-b-ready-b var(--jack-boost) linear both;
+}
+/* Shox tegdi yoki vaqt tugadi: "urildi" kadri, o'tinchi daraxtdan orqaga chayqaladi */
+@keyframes jack-ko {
+  from {
+    transform: none;
+  }
+  35% {
+    transform: translateX(5%) rotate(7deg);
+  }
+  70% {
+    transform: translateX(2%) rotate(2deg);
+  }
+  to {
+    transform: translateX(3%) rotate(4deg);
+  }
+}
+.tree-jack.is-dead {
+  animation: jack-ko 0.42s ease-out both;
+}
+.tree-jack.is-dead .jack-f-idle {
+  opacity: 0;
+}
+.tree-jack.is-dead .jack-f-hit {
+  opacity: 1;
+}
+
+/* Kesilgan bo'lak yon tomonga aylanib uchib ketadi */
+@keyframes tree-fly-right {
+  from {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: translate(240%, 35%) rotate(80deg);
+    opacity: 0;
+  }
+}
+@keyframes tree-fly-left {
+  from {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: translate(-240%, 35%) rotate(-80deg);
+    opacity: 0;
+  }
+}
+.tree-fly-right {
+  animation: tree-fly-right 0.38s cubic-bezier(0.3, 0.1, 0.7, 0.6) both;
+}
+.tree-fly-left {
+  animation: tree-fly-left 0.38s cubic-bezier(0.3, 0.1, 0.7, 0.6) both;
+}
+
+/* Yog'och tugma bosilganda cho'kadi */
+@keyframes tree-press-a {
+  from,
+  to {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(0.9);
+  }
+}
+@keyframes tree-press-b {
+  from,
+  to {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(0.9);
+  }
+}
+.tree-press-a {
+  animation: tree-press-a 0.12s ease-out both;
+}
+.tree-press-b {
+  animation: tree-press-b 0.12s ease-out both;
+}
+
+/* Hisoblagichdagi son har kesishda "sakraydi" */
+@keyframes tree-bump-a {
+  from {
+    transform: scale(1.22);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes tree-bump-b {
+  from {
+    transform: scale(1.22);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.tree-bump-a {
+  display: inline-block;
+  animation: tree-bump-a 0.14s ease-out both;
+}
+.tree-bump-b {
+  display: inline-block;
+  animation: tree-bump-b 0.14s ease-out both;
+}
+
+/*
+ * Coinli shox kesildi: tangalar hisoblagichga birin-ketin uchadi (har biri 50 ms kech — TreeGame.tsx),
+ * hisoblagich sariq yonadi, yonida "+N" chiqadi. Uchish vaqti TreeGame.tsx dagi COIN_FLY_MS bilan bir xil.
+ */
+@keyframes tree-coin-fly {
+  from {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  to {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.55);
+    opacity: 0;
+  }
+}
+.tree-coin-fly {
+  animation: tree-coin-fly 0.46s cubic-bezier(0.45, 0, 0.75, 0.6) both;
+  will-change: transform, opacity;
+}
+@keyframes tree-pill-glow {
+  from,
+  to {
+    opacity: 0;
+  }
+  30%,
+  65% {
+    opacity: 1;
+  }
+}
+.tree-pill-glow {
+  border: 2px solid #ffd54a;
+  box-shadow: 0 0 14px rgba(255, 213, 74, 0.7);
+  animation: tree-pill-glow 0.9s ease-out 0.2s both;
+}
+@keyframes tree-gain {
+  from {
+    transform: translateY(-50%) scale(0.6);
+    opacity: 0;
+  }
+  18% {
+    transform: translateY(-50%) scale(1.25);
+    opacity: 1;
+  }
+  35%,
+  75% {
+    transform: translateY(-50%) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-95%) scale(1);
+    opacity: 0;
+  }
+}
+.tree-gain {
+  animation: tree-gain 1s ease-out 0.15s both;
+  text-shadow:
+    0 1px 0 #6b3d00,
+    0 0 6px rgba(0, 0, 0, 0.55);
+}
+
+/* Shoxdagi tangalar yonida uchqun */
+@keyframes tree-twinkle {
+  from,
+  to {
+    transform: translate(-50%, -50%) scale(0.35) rotate(0deg);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1) rotate(25deg);
+    opacity: 1;
+  }
+}
+.tree-twinkle {
+  animation: tree-twinkle 1.3s ease-in-out infinite both;
+}
+
+/* "Chap yoki o'ngni bosing" va raund oxiridagi yozuv */
+@keyframes tree-hint {
+  from,
+  to {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+.tree-hint,
+.tree-over {
+  text-shadow:
+    2px 0 0 #3b2a21,
+    -2px 0 0 #3b2a21,
+    0 2px 0 #3b2a21,
+    0 -2px 0 #3b2a21,
+    1.5px 1.5px 0 #3b2a21,
+    -1.5px 1.5px 0 #3b2a21,
+    1.5px -1.5px 0 #3b2a21,
+    -1.5px -1.5px 0 #3b2a21,
+    0 3px 5px rgba(0, 0, 0, 0.45);
+}
+.tree-hint {
+  animation: tree-hint 1.4s ease-in-out infinite;
+}
+@keyframes tree-over {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.tree-over {
+  animation: tree-over 0.26s ease-out both;
+}
+
+/* Harakat kamaytirilgan rejim: yozuv ko'tarilmaydi, faqat ko'rinib so'nadi */
+@keyframes play-float-still {
+  from,
+  80% {
+    transform: translate(-50%, -20px);
+    opacity: 1;
+  }
+  to {
+    transform: translate(-50%, -20px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whack-pop,
+  .whack-hit,
+  .play-shake,
+  .whack-hammer.is-striking > svg,
+  .tree-fly-right,
+  .tree-fly-left,
+  .tree-press-a,
+  .tree-press-b,
+  .tree-bump-a,
+  .tree-bump-b,
+  .tree-coin-fly,
+  .tree-over {
+    animation-duration: 0.01s;
+  }
+  .tree-twinkle,
+  .tree-hint {
+    animation: none;
+  }
+  /* kadrlar almashadi, lekin o'tinchi chayqalmaydi va sakramaydi */
+  .tree-jack {
+    animation: none !important;
+  }
+  .tree-branch {
+    transition: none;
+  }
+  .play-float {
+    animation-name: play-float-still;
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "izoh": "Qoidani boshqa tilga ko'chirganda tekshirish uchun. 'bogin' — daraxtning 1-bo'g'indan boshlab 60 ta bo'g'ini: '-' shox yo'q, 'L'/'R' — chap/o'ng tangasiz shox, 'L3'/'R5' — chap/o'ng shox va undagi tangalar soni. 'coin' — shuncha marta kesilganda server yozadigan coin (kunlik limitsiz).",
+  "qoida": {
+    "chopCoins": 2,
+    "branchEvery": 4,
+    "branchCoinsMin": 2,
+    "branchCoinsMax": 5
+  },
+  "daraxtlar": [
+    {
+      "seed": 1,
+      "bogin": "- - - R2 - L3 - L - R3 - - - - R3 - - L2 - L - L2 - L - - R2 - - R2 - R - R4 - - - L2 - L - - R2 - - R2 - L - - L2 - - L2 - R - R2 - -",
+      "coin": {
+        "0": 0,
+        "1": 2,
+        "3": 6,
+        "4": 10,
+        "5": 12,
+        "10": 28,
+        "25": 65,
+        "50": 129,
+        "100": 264,
+        "200": 539,
+        "400": 1099
+      }
+    },
+    {
+      "seed": 42,
+      "bogin": "- - - R4 - - L2 - - L2 - R - - L4 - - - L2 - - L3 - R - R2 - R - - L4 - - L5 - L - L3 - - - R2 - - - L3 - L - - L4 - - - R3 - - L2 - R",
+      "coin": {
+        "0": 0,
+        "1": 2,
+        "3": 6,
+        "4": 12,
+        "5": 14,
+        "10": 28,
+        "25": 67,
+        "50": 136,
+        "100": 277,
+        "200": 555,
+        "400": 1106
+      }
+    },
+    {
+      "seed": 777,
+      "bogin": "- - - R3 - L2 - - - L4 - L - R4 - R - R4 - - - - R3 - - - R2 - - R5 - - - R3 - - - - R2 - - L4 - - - L4 - L - - L3 - L - L3 - - L2 - R",
+      "coin": {
+        "0": 0,
+        "1": 2,
+        "3": 6,
+        "4": 11,
+        "5": 13,
+        "10": 29,
+        "25": 70,
+        "50": 140,
+        "100": 280,
+        "200": 555,
+        "400": 1106
+      }
+    },
+    {
+      "seed": 123456789,
+      "bogin": "- - - R3 - R3 - - - L2 - - - - L2 - - R3 - - - R3 - - - - R4 - R - R2 - L - L5 - - - L4 - L - R4 - - R3 - R - - R4 - - - L3 - - - L5 -",
+      "coin": {
+        "0": 0,
+        "1": 2,
+        "3": 6,
+        "4": 11,
+        "5": 13,
+        "10": 28,
+        "25": 66,
+        "50": 138,
+        "100": 281,
+        "200": 549,
+        "400": 1101
+      }
+    },
+    {
+      "seed": 2000000000,
+      "bogin": "- - - R2 - - L3 - R - L3 - - R2 - R - - R2 - L - R2 - - - L3 - - - R2 - - L2 - - R - R3 - - R2 - - - - R3 - - - L4 - - L2 - - - - L2 -",
+      "coin": {
+        "0": 0,
+        "1": 2,
+        "3": 6,
+        "4": 10,
+        "5": 12,
+        "10": 25,
+        "25": 64,
+        "50": 129,
+        "100": 269,
+        "200": 532,
+        "400": 1075
+      }
+    },
+    {
+      "seed": 4294967295,
+      "bogin": "- - - L2 - - L3 - - L2 - - - R4 - R - - L2 - - R4 - - - R2 - - R - R2 - - - R3 - - R2 - - - - L2 - L - R5 - - - L2 - - - L2 - - L2 - R",
+      "coin": {
+        "0": 0,
+        "1": 2,
+        "3": 6,
+        "4": 10,
+        "5": 12,
+        "10": 27,
+        "25": 67,
+        "50": 133,
+        "100": 269,
+        "200": 541,
+        "400": 1094
+      }
+    }
+  ],
+  "vaqtChizigi": {
+    "izoh": "treePace(kesishlar) — chiziq tugamasligi uchun soniyasiga necha marta kesish kerak",
+    "qiymatlar": {
+      "0": 1.5,
+      "59": 1.5,
+      "60": 2.2,
+      "129": 2.2,
+      "130": 3,
+      "199": 3,
+      "200": 3.25,
+      "224": 3.25,
+      "225": 3.5,
+      "325": 4.5,
+      "5000": 4.5
+    }
+  },
+  "tezlikChegarasi": {
+    "izoh": "isImpossibleChops(kesishlar, o'tgan soniya) — true bo'lsa natija rad etiladi",
+    "misollar": [
+      {
+        "kesishlar": 50,
+        "soniya": 0,
+        "radEtiladi": false
+      },
+      {
+        "kesishlar": 51,
+        "soniya": 0,
+        "radEtiladi": true
+      },
+      {
+        "kesishlar": 650,
+        "soniya": 60,
+        "radEtiladi": false
+      },
+      {
+        "kesishlar": 651,
+        "soniya": 60,
+        "radEtiladi": true
+      }
+    ]
+  }
+}
